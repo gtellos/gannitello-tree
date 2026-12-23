@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Private Family Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .vault-gate {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(162, 130, 88, 0.11), transparent 62%),
+        linear-gradient(180deg, #F7F4EE 0%, #EFEAE0 100%);
+      z-index: 9999;
+    }
+    .vault-card {
+      width: 100%;
+      max-width: 390px;
+      background: #FCFBF8;
+      border: 1px solid rgba(28, 27, 25, 0.11);
+      border-radius: 20px;
+      padding: 36px 28px 30px;
+      box-shadow: 0 22px 60px rgba(28, 27, 25, 0.08), 0 2px 8px rgba(28, 27, 25, 0.04);
+      text-align: center;
+    }
+    .vault-crest {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 16px;
+      border-radius: 999px;
+      background: rgba(28, 27, 25, 0.05);
+      border: 1px solid rgba(28, 27, 25, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5A4B37;
+    }
+    .vault-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #1C1B19;
+      margin: 0 0 8px;
+    }
+    .vault-sub {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #6B655D;
+      margin: 0 0 22px;
+    }
+    .vault-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .vault-input {
+      width: 100%;
+      box-sizing: border-box;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(28, 27, 25, 0.16);
+      background: #FFFFFF;
+      color: #1C1B19;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .vault-input:focus {
+      border-color: #8A6F4C;
+      box-shadow: 0 0 0 3px rgba(138, 111, 76, 0.14);
+    }
+    .vault-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #5F5A53;
+      cursor: pointer;
+      user-select: none;
+    }
+    .vault-btn {
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: #1C1B19;
+      color: #FAF8F4;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .vault-btn:hover { opacity: 0.92; }
+    .vault-btn:active { transform: scale(0.99); }
+    .vault-btn:disabled { opacity: 0.55; cursor: wait; }
+    .vault-error {
+      min-height: 18px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #A23B32;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .vault-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(28, 27, 25, 0.08);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 11px;
+      color: #8D867C;
+      letter-spacing: 0.02em;
+    }
+    #app-host:empty { display: none; }
+  </style>
+</head>
+<body>
+  <div id="vault-gate" class="vault-gate">
+    <div class="vault-card">
+      <div class="vault-crest" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
+      <h1 class="vault-title">Private Family Archive</h1>
+      <p class="vault-sub">This family chronicle and its historical records are encrypted. Enter the family passcode to view.</p>
+      <form id="vault-form" class="vault-form" autocomplete="on">
+        <input id="vault-pw" class="vault-input" type="password" placeholder="Enter family passcode" autocomplete="current-password" required autofocus />
+        <label class="vault-remember">
+          <input id="vault-remember" type="checkbox" />
+          <span>Remember on this device</span>
+        </label>
+        <button id="vault-submit" class="vault-btn" type="submit">Unlock Archive</button>
+        <div id="vault-error" class="vault-error" role="alert" aria-live="polite"></div>
+      </form>
+      <div class="vault-foot">Protected with AES-256-GCM · Decrypted locally in your browser</div>
+    </div>
+  </div>
+
+  <div id="app-host"></div>
+
+  <!-- Public map geometries (Natural Earth polygons only) -->
+  <script src="data/geo-world.js"></script>
+  <script src="data/geo-us.js"></script>
+
+  <script>
+  (function () {
+    const STORAGE_KEY = "pf_archive_key_v1";
+    const gate = document.getElementById("vault-gate");
+    const form = document.getElementById("vault-form");
+    const pwInput = document.getElementById("vault-pw");
+    const rememberBox = document.getElementById("vault-remember");
+    const submitBtn = document.getElementById("vault-submit");
+    const errorEl = document.getElementById("vault-error");
+    const appHost = document.getElementById("app-host");
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function deriveKey(password, meta) {
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(meta.salt),
+          iterations: meta.iter,
+          hash: meta.hash || "SHA-256"
+        },
+        keyMat,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+    }
+
+    async function decryptBytes(key, encBuf) {
+      const bytes = new Uint8Array(encBuf);
+      const iv = bytes.slice(0, 12);
+      const ciphertext = bytes.slice(12);
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+    }
+
+    function clearStored() {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    }
+
+    function installScanResolver(key, scanMap) {
+      const urlCache = Object.create(null);
+      const inflight = Object.create(null);
+
+      window.__vaultScanCache = urlCache;
+      window.__decryptScan = function (origPath) {
+        if (!origPath || !scanMap[origPath]) return Promise.resolve(null);
+        if (urlCache[origPath]) return Promise.resolve(urlCache[origPath]);
+        if (inflight[origPath]) return inflight[origPath];
+
+        inflight[origPath] = (async () => {
+          const resp = await fetch(scanMap[origPath]);
+          if (!resp.ok) throw new Error("Scan fetch failed: " + resp.status);
+          const encBuf = await resp.arrayBuffer();
+          const plainBuf = await decryptBytes(key, encBuf);
+          const blobUrl = URL.createObjectURL(new Blob([plainBuf], { type: "image/jpeg" }));
+          urlCache[origPath] = blobUrl;
+
+          if (Array.isArray(window.ARTIFACTS)) {
+            for (const a of window.ARTIFACTS) {
+              if (a && a.uploadedImage === origPath) {
+                a.uploadedImage = blobUrl;
+              }
+            }
+          }
+          const imgs = document.querySelectorAll("img[data-vault-scan]");
+          for (const img of imgs) {
+            if (img.getAttribute("data-vault-scan") === origPath) {
+              img.src = blobUrl;
+              img.removeAttribute("data-vault-scan");
+            }
+          }
+          return blobUrl;
+        })().catch((err) => {
+          console.error("Failed to decrypt scan", origPath, err);
+          delete inflight[origPath];
+          return null;
+        });
+        return inflight[origPath];
+      };
+
+      if (window.GPlates && typeof window.GPlates.renderArtifactVisual === "function") {
+        const origRender = window.GPlates.renderArtifactVisual;
+        window.GPlates.renderArtifactVisual = function (art) {
+          const imgPath = art && art.uploadedImage;
+          if (typeof imgPath === "string" && imgPath.startsWith("assets/scans/")) {
+            if (urlCache[imgPath]) {
+              art.uploadedImage = urlCache[imgPath];
+              return origRender.call(this, art);
+            }
+            const safeAlt = (window.GUtils && window.GUtils.escHtml)
+              ? window.GUtils.escHtml(art.title || "")
+              : String(art.title || "").replace(/["&<>]/g, "");
+            const safePath = imgPath.replace(/["&<>]/g, "");
+            setTimeout(() => { window.__decryptScan(imgPath); }, 0);
+            return `<img data-vault-scan="${safePath}" alt="${safeAlt}" style="min-height:120px;background:#EAE5DA;" />`;
+          }
+          return origRender.call(this, art);
+        };
+      }
+
+      // Background prefetch with concurrency 4 so Artifacts/Lightbox open instantly
+      const paths = Object.keys(scanMap);
+      let cursor = 0;
+      async function worker() {
+        while (cursor < paths.length) {
+          const p = paths[cursor++];
+          await window.__decryptScan(p);
+        }
+      }
+      setTimeout(() => {
+        for (let i = 0; i < Math.min(4, paths.length); i++) worker();
+      }, 150);
+    }
+
+    async function unlock(password, persist, fromCache) {
+      errorEl.textContent = "";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Decrypting…";
+      try {
+        const [metaResp, archResp] = await Promise.all([
+          fetch("vault/meta.json"),
+          fetch("vault/archive.enc")
+        ]);
+        if (!metaResp.ok || !archResp.ok) {
+          throw new Error("Unable to load encrypted archive files.");
+        }
+        const meta = await metaResp.json();
+        const archBuf = await archResp.arrayBuffer();
+        const key = await deriveKey(password, meta);
+        let plainBuf;
+        try {
+          plainBuf = await decryptBytes(key, archBuf);
+        } catch (_) {
+          if (fromCache) clearStored();
+          throw new Error("Incorrect passcode. Please try again.");
+        }
+
+        const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+        try {
+          sessionStorage.setItem(STORAGE_KEY, password);
+          if (persist) localStorage.setItem(STORAGE_KEY, password);
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+
+        document.title = payload.title || "Family Archive";
+        appHost.innerHTML = payload.appHtml;
+        if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+
+        for (const s of payload.scripts) {
+          (0, eval)(s.code);
+        }
+
+        installScanResolver(key, payload.scanMap || {});
+
+        // Dispatch DOMContentLoaded so app.js boots cleanly
+        document.dispatchEvent(new Event("DOMContentLoaded"));
+
+        // Wire Lock Archive button inside brand menu
+        const lockBtn = document.querySelector('[data-action="lock-archive"]');
+        if (lockBtn) {
+          lockBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            clearStored();
+            location.reload();
+          });
+        }
+        window.__vaultUnlocked = true;
+      } catch (err) {
+        errorEl.textContent = err && err.message ? err.message : "Could not unlock archive.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Unlock Archive";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pw = pwInput.value;
+      if (!pw) return;
+      unlock(pw, !!rememberBox.checked, false);
+    });
+
+    // Auto-unlock if cached on this device or session
+    let cached = null;
+    let isPersistent = false;
+    try {
+      cached = sessionStorage.getItem(STORAGE_KEY);
+      if (!cached) {
+        cached = localStorage.getItem(STORAGE_KEY);
+        if (cached) isPersistent = true;
+      }
+    } catch (_) {}
+    if (cached) {
+      unlock(cached, isPersistent, true);
+    }
+  })();
+  </script>
+</body>
+</html>
