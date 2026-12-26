@@ -797,6 +797,53 @@ html, body {
   color: var(--ink);
 }
 
+.source-pill-body {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.source-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.source-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 104, 67, 0.32);
+  background: #FAF7F1;
+  color: #6E4F1A;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.source-link-pill:hover {
+  background: #EFE7D8;
+  border-color: rgba(140, 104, 67, 0.6);
+  color: #4A330E;
+}
+
+.source-id-link {
+  font-size: 12px;
+  color: #6E4F1A;
+  padding-left: 6px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.source-id-link:hover {
+  text-decoration: underline;
+}
+
 .hygiene-alert {
   background: #F9F3E6;
   border: 1px solid rgba(176, 128, 42, 0.28);
