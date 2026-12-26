@@ -3,5 +3,5 @@
   "kdf": "PBKDF2",
   "hash": "SHA-256",
   "iter": 310000,
-  "salt": "C6YsCNaPTl4htndWvC4yEg=="
+  "salt": "aHYuMNwQvZskrmRIxeCBaA=="
 }
